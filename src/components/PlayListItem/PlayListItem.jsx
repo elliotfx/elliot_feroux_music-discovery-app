@@ -1,5 +1,6 @@
 import './PlayListItem.css';
 import '../ListItem.css';
+import { Link } from 'react-router-dom';
 
 /**
  * Playlist item component
@@ -10,7 +11,7 @@ export default function PlayListItem({ playlist }) {
   return (
   <li key={playlist.id} data-testid={`playlist-item-${playlist.id}`} className="list-item playlist-item">
       <img
-        src={playlist.images?.[0]?.url || 'https://via.placeholder.com/80?text=No+Image'}
+        src={playlist.images[0]?.url}
         alt="cover"
         className="playlist-item-cover"
       />
@@ -21,14 +22,9 @@ export default function PlayListItem({ playlist }) {
         </div>
         <div className="playlist-item-tracks">{playlist.tracks.total} tracks</div>
       </div>
-      <a
-        href={playlist.external_urls.spotify}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="playlist-link"
-      >
+      <Link to={playlist.external_urls.spotify} target="_blank" rel="noopener noreferrer" className="playlist-link">
         Open
-      </a>
+      </Link>
     </li>
   );
 }
